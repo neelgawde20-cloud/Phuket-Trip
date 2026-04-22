@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phuket 2026 — Neel & Vinita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a1f1c;
+    --bg-2:#0e2926;
+    --ink:#f4ede2;
+    --muted:#9ab5ad;
+    --accent:#f0b27a;
+    --accent-2:#e76f51;
+    --line:rgba(244,237,226,.12);
+    --card:rgba(255,255,255,.03);
+    --card-hover:rgba(255,255,255,.06);
+    --done:#8fbc8f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    min-height:100vh;
+    background-image:
+      radial-gradient(ellipse at top right, rgba(231,111,81,.08), transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(240,178,122,.06), transparent 50%);
+  }
+  .container{max-width:1100px;margin:0 auto;padding:40px 24px 120px}
+
+  /* Header */
+  header{margin-bottom:60px;position:relative}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:20px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-size:clamp(48px,8vw,96px);
+    font-weight:300;
+    line-height:.95;
+    letter-spacing:-.02em;
+    margin-bottom:24px;
+  }
+  h1 em{font-style:italic;color:var(--accent);font-weight:400}
+  .sub{
+    font-size:15px;
+    color:var(--muted);
+    max-width:620px;
+    line-height:1.7;
+  }
+  .meta{
+    margin-top:32px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:32px;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+  }
+  .meta-item .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:.25em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .meta-item .val{
+    font-family:'Fraunces',serif;
+    font-size:18px;
+    font-weight:400;
+  }
+
+  /* Progress */
+  .progress-wrap{
+    margin-top:40px;
+    padding:20px 24px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:2px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .progress-wrap .count{
+    font-family:'Fraunces',serif;
+    font-size:32px;
+    font-weight:300;
+  }
+  .progress-wrap .count em{color:var(--accent);font-style:normal;font-weight:600}
+  .progress-bar{
+    flex:1;
+    min-width:200px;
+    height:4px;
+    background:rgba(255,255,255,.08);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    transition:width .6s cubic-bezier(.4,0,.2,1);
+    width:0%;
+  }
+  .reset-btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+    background:transparent;
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:2px;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .reset-btn:hover{color:var(--accent-2);border-color:var(--accent-2)}
+
+  /* Nav */
+  nav.days{
+    margin:60px 0 40px;
+    display:flex;
+    gap:4px;
+    overflow-x:auto;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+  nav.days a{
+    flex-shrink:0;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:2px;
+    transition:all .2s;
+    white-space:nowrap;
+  }
+  nav.days a:hover{color:var(--ink);background:var(--card)}
+
+  /* Sections */
+  section.day{margin:80px 0;scroll-margin-top:20px}
+  .day-header{
+    display:flex;
+    align-items:baseline;
+    gap:24px;
+    margin-bottom:8px;
+    flex-wrap:wrap;
+  }
+  .day-num{
+    font-family:'Fraunces',serif;
+    font-size:14px;
+    font-weight:400;
+    color:var(--accent);
+    letter-spacing:.15em;
+    text-transform:uppercase;
+  }
+  .day-date{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:.15em;
+  }
+  h2{
+    font-family:'Fraunces',serif;
+    font-size:clamp(32px,5vw,52px);
+    font-weight:300;
+    line-height:1.05;
+    letter-spacing:-.01em;
+    margin-bottom:16px;
+  }
+  h2 em{font-style:italic;color:var(--accent)}
+  .day-brief{
+    color:var(--muted);
+    font-size:15px;
+    max-width:640px;
+    margin-bottom:40px;
+  }
+
+  /* Activity card */
+  .activity{
+    display:grid;
+    grid-template-columns:40px 90px 1fr;
+    gap:20px;
+    padding:24px 0;
+    border-bottom:1px solid var(--line);
+    transition:all .3s;
+    align-items:flex-start;
+  }
+  .activity:last-child{border-bottom:none}
+  .activity.done{opacity:.45}
+  .activity.done .title{text-decoration:line-through;color:var(--muted)}
+
+  .check{
+    position:relative;
+    padding-top:4px;
+  }
+  .check input{
+    appearance:none;
+    width:22px;
+    height:22px;
+    border:1.5px solid var(--muted);
+    border-radius:50%;
+    cursor:pointer;
+    transition:all .25s;
+    position:relative;
+    background:transparent;
+  }
+  .check input:hover{border-color:var(--accent)}
+  .check input:checked{
+    background:var(--done);
+    border-color:var(--done);
+  }
+  .check input:checked::after{
+    content:'';
+    position:absolute;
+    left:6px;
+    top:2px;
+    width:6px;
+    height:12px;
+    border:solid var(--bg);
+    border-width:0 2px 2px 0;
+    transform:rotate(45deg);
+  }
+
+  .time{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--accent);
+    padding-top:6px;
+  }
+  .time .type{
+    display:block;
+    font-size:9px;
+    letter-spacing:.2em;
+    color:var(--muted);
+    text-transform:uppercase;
+    margin-top:4px;
+  }
+
+  .body .title{
+    font-family:'Fraunces',serif;
+    font-size:22px;
+    font-weight:400;
+    letter-spacing:-.01em;
+    line-height:1.25;
+    margin-bottom:8px;
+  }
+  .body .desc{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:10px;
+  }
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    padding:4px 10px;
+    border:1px solid var(--line);
+    border-radius:2px;
+    color:var(--muted);
+  }
+  .tag.hot{color:var(--accent-2);border-color:rgba(231,111,81,.4)}
+  .tag.money{color:var(--accent)}
+
+  /* Recommendations panel */
+  .reco-section{
+    margin-top:100px;
+    padding-top:60px;
+    border-top:1px solid var(--line);
+  }
+  .reco-section h3{
+    font-family:'Fraunces',serif;
+    font-size:36px;
+    font-weight:300;
+    margin-bottom:8px;
+  }
+  .reco-section h3 em{color:var(--accent);font-style:italic}
+  .reco-sub{color:var(--muted);font-size:14px;margin-bottom:32px}
+
+  .reco-form{
+    display:grid;
+    grid-template-columns:1fr 1fr 2fr auto;
+    gap:12px;
+    margin-bottom:28px;
+    padding:20px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:2px;
+  }
+  .reco-form input,.reco-form select{
+    background:rgba(0,0,0,.25);
+    border:1px solid var(--line);
+    color:var(--ink);
+    padding:12px 14px;
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    border-radius:2px;
+    transition:all .2s;
+  }
+  .reco-form input:focus,.reco-form select:focus{
+    outline:none;
+    border-color:var(--accent);
+  }
+  .reco-form select{cursor:pointer}
+  .reco-form button{
+    background:var(--accent);
+    color:var(--bg);
+    border:none;
+    padding:12px 24px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    font-weight:600;
+    border-radius:2px;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .reco-form button:hover{background:var(--accent-2);color:var(--ink)}
+
+  .reco-list{display:flex;flex-direction:column;gap:12px}
+  .reco-item{
+    display:grid;
+    grid-template-columns:auto 1fr auto auto;
+    gap:16px;
+    align-items:center;
+    padding:16px 20px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:2px;
+    transition:all .2s;
+  }
+  .reco-item:hover{background:var(--card-hover)}
+  .reco-item.done{opacity:.5}
+  .reco-item.done .reco-name{text-decoration:line-through}
+  .reco-cat{
+    font-family:'JetBrains Mono',monospace;
+    font-size:9px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+    padding:4px 10px;
+    border:1px solid rgba(240,178,122,.3);
+    border-radius:2px;
+  }
+  .reco-name{font-family:'Fraunces',serif;font-size:17px;font-weight:400}
+  .reco-note{font-size:12px;color:var(--muted);margin-top:3px}
+  .del-btn{
+    background:transparent;
+    border:none;
+    color:var(--muted);
+    cursor:pointer;
+    font-size:18px;
+    padding:4px 8px;
+    transition:color .2s;
+    border-radius:2px;
+  }
+  .del-btn:hover{color:var(--accent-2)}
+
+  .empty{
+    text-align:center;
+    padding:40px 20px;
+    color:var(--muted);
+    font-style:italic;
+    font-family:'Fraunces',serif;
+    font-size:15px;
+  }
+
+  /* Info block */
+  .info-block{
+    margin-top:100px;
+    padding:40px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:2px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:32px;
+  }
+  .info-block h4{
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    font-weight:400;
+    margin-bottom:10px;
+    color:var(--accent);
+  }
+  .info-block p{font-size:13px;color:var(--muted);line-height:1.6}
+  .info-block p strong{color:var(--ink);font-weight:500}
+
+  footer{
+    margin-top:80px;
+    padding-top:30px;
+    border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+    text-align:center;
+  }
+
+  @media (max-width:640px){
+    .activity{grid-template-columns:30px 1fr;gap:14px}
+    .time{grid-column:2;padding-top:0;margin-bottom:-6px}
+    .body{grid-column:2}
+    .reco-form{grid-template-columns:1fr}
+    .reco-item{grid-template-columns:auto 1fr auto;gap:12px}
+    .reco-cat{grid-column:1;grid-row:1}
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <div class="eyebrow">Itinerary · Apr 23 – Apr 27, 2026</div>
+  <h1>Phuket.<br><em>Four days, two travellers.</em></h1>
+  <p class="sub">Kalim Bay base. Gourmet tables, Andaman adrenaline, mall runs, and long slow afternoons. No island hops, no tourist traps. Built for Neel & Vinita.</p>
+  <div class="meta">
+    <div class="meta-item"><div class="label">Base</div><div class="val">Wyndham Grand, Kalim Bay</div></div>
+    <div class="meta-item"><div class="label">Arrival</div><div class="val">23 Apr · 21:30 HKT</div></div>
+    <div class="meta-item"><div class="label">Nights</div><div class="val">Four</div></div>
+    <div class="meta-item"><div class="label">Cabs</div><div class="val">Bolt first, Grab backup</div></div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="count"><em id="doneCount">0</em> <span style="color:var(--muted);font-size:14px">of</span> <span id="totalCount">0</span> <span style="color:var(--muted);font-size:14px">done</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="reset-btn" onclick="resetAll()">Reset All</button>
+  </div>
+</header>
+
+<nav class="days">
+  <a href="#day1">Day 1 · Arrival</a>
+  <a href="#day2">Day 2 · Sea & Steak</a>
+  <a href="#day3">Day 3 · Mall + Michelin</a>
+  <a href="#day4">Day 4 · Slow & Seafood</a>
+  <a href="#day5">Day 5 · Departure</a>
+  <a href="#reco">Recommendations</a>
+  <a href="#info">Intel</a>
+</nav>
+
+<!-- DAY 1 -->
+<section class="day" id="day1">
+  <div class="day-header">
+    <span class="day-num">Day One</span>
+    <span class="day-date">23 April · Thursday</span>
+  </div>
+  <h2>Land & <em>settle</em>.</h2>
+  <p class="day-brief">21:30 landing. Goal: clear immigration, drop bags, eat something light, sleep. Everything else waits.</p>
+
+  <div class="activities" data-day="1">
+    <div class="activity"><div class="check"><input type="checkbox" data-id="1-1"></div><div class="time">21:30<span class="type">Arrival</span></div><div class="body"><div class="title">Land at HKT · Phuket International</div><div class="desc">Show TDAC QR + passport. Skip the "Visa on Arrival" queue — you're visa-exempt. Grab pickup zone is between domestic and international terminals. Bolt doesn't work inside the airport pickup zone.</div><div class="tags"><span class="tag hot">Use Grab here</span><span class="tag">~45 min to Kalim</span></div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="1-2"></div><div class="time">22:30<span class="type">Transfer</span></div><div class="body"><div class="title">Grab to Wyndham Grand, Kalim Bay</div><div class="desc">Expect ~800–1,000 THB on Grab at that hour. Cash or card. Scenic coastal drop down into Kalim just before Patong. Driver will know the hotel.</div><div class="tags"><span class="tag money">~900 THB</span></div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="1-3"></div><div class="time">23:30<span class="type">Late bite</span></div><div class="body"><div class="title">Room service or hotel lobby bar</div><div class="desc">Don't go out. Day 1 is recovery. Order a Thai soup, cold beer, early sleep. Big day tomorrow.</div></div></div>
+  </div>
+</section>
+
+<!-- DAY 2 -->
+<section class="day" id="day2">
+  <div class="day-header">
+    <span class="day-num">Day Two</span>
+    <span class="day-date">24 April · Friday</span>
+  </div>
+  <h2>Sea day, <em>steak night</em>.</h2>
+  <p class="day-brief">Adrenaline in the morning, beach laze after, dispensary run, then one of Phuket's best sunset steakhouses.</p>
+
+  <div class="activities" data-day="2">
+    <div class="activity"><div class="check"><input type="checkbox" data-id="2-1"></div><div class="time">09:00<span class="type">Breakfast</span></div><div class="body"><div class="title">Hotel breakfast · pool deck</div><div class="desc">Eat well. You're skipping lunch.</div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="2-2"></div><div class="time">10:30<span class="type">Water sports</span></div><div class="body"><div class="title">Jason Jet Ski & Parasailing · Patong Beach</div><div class="desc">Thawewong Rd. Ask for Jason directly — he's the operator, runs a clean outfit with real insurance and avoids the classic Patong jet ski damage-claim scam. Do parasail first (~1,000 THB), then 30 min jet ski tandem (~1,500 THB). Negotiate as a combo.</div><div class="tags"><span class="tag hot">Ask for Jason</span><span class="tag money">~2,500 THB/pax</span><span class="tag">Avoid scam ops</span></div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="2-3"></div><div class="time">13:00<span class="type">Beach</span></div><div class="body"><div class="title">Return to Kalim · hotel pool + Andaman laze</div><div class="desc">Kalim Bay is rockier than Patong — better for lounging than swimming. Stay at the hotel pool. Order a coconut. Nap.</div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="2-4"></div><div class="time">16:30<span class="type">Dispensary</span></div><div class="body"><div class="title">Phuket Cannabis Store · Nanai Rd 90/2</div><div class="desc">Go-to for premium imports. 100+ strains, Cali exotics, pre-rolls, accessories. Budtenders actually know their shit — tell them your tolerance and vibe, let them recommend. 10 min Bolt from Kalim. Carry baht.</div><div class="tags"><span class="tag hot">Top pick</span><span class="tag">Cash only</span></div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="2-5"></div><div class="time">19:00<span class="type">Sunset cocktail</span></div><div class="body"><div class="title">Sizzle Rooftop · Avista Hideaway</div><div class="desc">Arrive for sunset. Order tikis at the bar. Then move to the dining side.</div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="2-6"></div><div class="time">20:30<span class="type">Dinner</span></div><div class="body"><div class="title">Sizzle · Steak & live seafood</div><div class="desc">Michelin Guide 2026. Wagyu aged 400+ days, live Phuket lobster tank, charcoal grill, Andaman sunset views. Get the Black Angus ribeye with tiger prawns. Halal steak available. Book ahead.</div><div class="tags"><span class="tag hot">Michelin 2026</span><span class="tag">Book ahead</span><span class="tag money">~5–7k THB/couple</span></div></div></div>
+  </div>
+</section>
+
+<!-- DAY 3 -->
+<section class="day" id="day3">
+  <div class="day-header">
+    <span class="day-num">Day Three</span>
+    <span class="day-date">25 April · Saturday</span>
+  </div>
+  <h2>Luxury malls, <em>French fine dining</em>.</h2>
+  <p class="day-brief">Shopping day. Hit the big one. Aquaria for a photo moment. Dinner is the island's French anchor — walking distance from the hotel.</p>
+
+  <div class="activities" data-day="3">
+    <div class="activity"><div class="check"><input type="checkbox" data-id="3-1"></div><div class="time">10:00<span class="type">Breakfast</span></div><div class="body"><div class="title">Slow breakfast · hotel</div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="3-2"></div><div class="time">11:30<span class="type">Shopping</span></div><div class="body"><div class="title">Central Phuket — Floresta + Festival</div><div class="desc">Phuket Town. 25 min Bolt. The big kahuna. <strong>Floresta wing</strong> for luxury: LV, Hermès, Gucci, Prada, Chanel, Bottega, Bvlgari, Tiffany, Balenciaga. <strong>Festival wing</strong> for everyday: Zara, Uniqlo, H&M, Apple. Skybridge connects both. Lunch at Central Food Hall (Maimorn Cuisine for Thai).</div><div class="tags"><span class="tag hot">The flagship mall</span><span class="tag">4+ hrs easily</span></div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="3-3"></div><div class="time">15:30<span class="type">Attraction</span></div><div class="body"><div class="title">Aquaria Phuket · Floresta B1</div><div class="desc">Thailand's largest aquarium. 25,000+ creatures, 360° glass tunnel, 9 zones. Good 90-min break from retail. Adults 981 THB.</div><div class="tags"><span class="tag money">981 THB</span></div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="3-4"></div><div class="time">17:30<span class="type">Return</span></div><div class="body"><div class="title">Bolt back to Kalim · freshen up</div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="3-5"></div><div class="time">19:30<span class="type">Dinner</span></div><div class="body"><div class="title">L'Arôme by the Sea · Kalim Beach</div><div class="desc">Michelin Guide. Contemporary French by Chef Maksim. Clifftop location, Andaman panorama, Swiss-Alps-influenced tasting menu. Japanese sea urchin, Norwegian black cod, Oscietra caviar, Wagyu option. <strong>Walking distance from Wyndham</strong>. Closed Mondays — Saturday works. Book now.</div><div class="tags"><span class="tag hot">Walk from hotel</span><span class="tag">Michelin</span><span class="tag money">~8–12k THB/couple</span></div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="3-6"></div><div class="time">22:30<span class="type">Nightcap</span></div><div class="body"><div class="title">Kee Sky Lounge · optional</div><div class="desc">If still up — sophisticated rooftop alternative to Bangla Road chaos. Cannabis-infused cocktail options. Skip if tired.</div></div></div>
+  </div>
+</section>
+
+<!-- DAY 4 -->
+<section class="day" id="day4">
+  <div class="day-header">
+    <span class="day-num">Day Four</span>
+    <span class="day-date">26 April · Sunday</span>
+  </div>
+  <h2>Dive deep, <em>seafood finale</em>.</h2>
+  <p class="day-brief">Scuba morning for the certified dive, proper laze in the afternoon, Italian coastal dinner at the Kalim classic.</p>
+
+  <div class="activities" data-day="4">
+    <div class="activity"><div class="check"><input type="checkbox" data-id="4-1"></div><div class="time">08:00<span class="type">Breakfast</span></div><div class="body"><div class="title">Early breakfast · hotel</div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="4-2"></div><div class="time">09:00<span class="type">Adventure</span></div><div class="body"><div class="title">Discover Scuba · half-day shore dive</div><div class="desc">No day-trip to islands per your brief — book a shore-based Discover Scuba with a Patong dive centre (Sea Bees or Scuba Cat — PADI 5-star). Single dive ~3,000 THB/pax, no cert needed. Pickup from hotel. Confirms by WhatsApp.</div><div class="tags"><span class="tag">No boat trip needed</span><span class="tag money">~3k THB/pax</span></div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="4-3"></div><div class="time">14:00<span class="type">Lunch</span></div><div class="body"><div class="title">Butcher's Garden · Hotel Indigo Patong</div><div class="desc">Farm-to-table. Famous wagyu burger from their in-house butchery, locally-cured meats, garden-fresh sides. Casual premium. 15 min from hotel.</div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="4-4"></div><div class="time">16:00<span class="type">Dispensary #2</span></div><div class="body"><div class="title">Denzpensary · Kathu-Patong border</div><div class="desc">Second shop for variety. Licensed. Cafe above the dispensary with a Patong Bay balcony view — bean bags, N64, chill zone. Different vibe from Phuket Cannabis — more lounge, less retail. Grab it and relax there or take back.</div><div class="tags"><span class="tag">Different vibe</span></div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="4-5"></div><div class="time">18:00<span class="type">Beach</span></div><div class="body"><div class="title">Sunset on Kalim rocks or Wyndham pool</div><div class="desc">Last proper sunset. Earn it.</div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="4-6"></div><div class="time">20:00<span class="type">Dinner</span></div><div class="body"><div class="title">Acqua Restaurant · Kalim Bay</div><div class="desc">Michelin Plate. Chef Alessandro Frau, Sardinian. Contemporary Italian on a coastal stretch a short walk from the hotel. Seafood-heavy, wood-fired pizzas, excellent wine list. Seafood pasta and the chef's tasting get the press for a reason. Book ahead.</div><div class="tags"><span class="tag hot">Walk from hotel</span><span class="tag">Michelin Plate</span><span class="tag money">~6–9k THB/couple</span></div></div></div>
+  </div>
+</section>
+
+<!-- DAY 5 -->
+<section class="day" id="day5">
+  <div class="day-header">
+    <span class="day-num">Day Five</span>
+    <span class="day-date">27 April · Monday</span>
+  </div>
+  <h2>Wrap and <em>fly</em>.</h2>
+  <p class="day-brief">Depends on your flight. Default: slow morning, airport by noon. Adjust as needed.</p>
+
+  <div class="activities" data-day="5">
+    <div class="activity"><div class="check"><input type="checkbox" data-id="5-1"></div><div class="time">09:30<span class="type">Breakfast</span></div><div class="body"><div class="title">Final hotel breakfast · slow</div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="5-2"></div><div class="time">11:00<span class="type">Last stop</span></div><div class="body"><div class="title">Premium Outlet Phuket (optional)</div><div class="desc">Only if there's time + flight allows. Open-air outlet mall on the way to HKT. Branded fashion at lower prices. Skip if flight's before 2pm.</div></div></div>
+
+    <div class="activity"><div class="check"><input type="checkbox" data-id="5-3"></div><div class="time">12:30<span class="type">Checkout</span></div><div class="body"><div class="title">Checkout · Grab to HKT</div><div class="desc">45 min from Kalim. Use Grab (airport pickup is Grab-only, drop-offs are fine on either).</div></div></div>
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section class="reco-section" id="reco">
+  <h3>Your <em>recommendations</em>.</h3>
+  <p class="reco-sub">Add anything you stumble upon — a restaurant a local mentions, a spot Vinita finds on Insta, an impulse add. Stored locally on this device.</p>
+
+  <div class="reco-form">
+    <select id="recoCat">
+      <option value="Food">Food</option>
+      <option value="Drink">Drink</option>
+      <option value="Activity">Activity</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Weed">Weed</option>
+      <option value="Other">Other</option>
+    </select>
+    <input type="text" id="recoName" placeholder="Name (e.g. Rivet & Rebar)" />
+    <input type="text" id="recoNote" placeholder="Note (e.g. steakhouse, Sun only)" />
+    <button onclick="addReco()">Add</button>
+  </div>
+
+  <div class="reco-list" id="recoList"></div>
+</section>
+
+<!-- INFO / INTEL -->
+<section class="info-block" id="info">
+  <div>
+    <h4>Cabs — Bolt vs Grab</h4>
+    <p><strong>Bolt first, Grab backup.</strong> Bolt is 25–50% cheaper but has more driver cancellations and longer waits in 2026. Keep both apps installed. <strong>Airport pickup is Grab-only</strong> (designated zone between terminals). For everything else, price-check both and go Bolt unless wait is &gt;10 min. InDrive is a third option if both fail.</p>
+  </div>
+  <div>
+    <h4>Money & cash</h4>
+    <p>Carry ~5,000 THB cash from day one for dispensaries, beach vendors, jet ski operators, tuk-tuks. Cards work at malls, hotels, and top restaurants. Use Forex Plus or Wise for better rates vs airport exchange. Avoid airport money changers.</p>
+  </div>
+  <div>
+    <h4>Weed — legal note</h4>
+    <p>Recreational cannabis is legal in Thailand (since 2022) but you must buy from licensed dispensaries and consume in private. <strong>Do not carry across borders — illegal and will cost you your trip.</strong> Don't smoke in public spaces. Hotel balcony if room permits; dispensary lounges are fine.</p>
+  </div>
+  <div>
+    <h4>Tuk-tuks — don't</h4>
+    <p>Phuket tuk-tuks are NOT cheap like Bangkok. The taxi lobby here is strong and charges 4–8x app prices. Always use Bolt or Grab unless you're going 200m and negotiate cash first. Avoid the "local taxi" touts outside beach clubs.</p>
+  </div>
+  <div>
+    <h4>Booking priorities</h4>
+    <p>Book these tables <strong>before you fly</strong>: L'Arôme (closed Mon), Sizzle, Acqua. All three fill fast in April. Acqua and L'Arôme are walkable from Wyndham — biggest time-saver of the trip. WhatsApp or email usually faster than the phone.</p>
+  </div>
+  <div>
+    <h4>Skip-list</h4>
+    <p>Bangla Road (tourist trap, go once for 30 min max), Simon Cabaret (overrated), tiger kingdom, elephant shows, James Bond Island day trips (you said no islands — good call), "5-star" buffets at no-name hotels, FantaSea Show.</p>
+  </div>
+</section>
+
+<footer>
+  Built for Neel & Vinita · April 2026 · data stored locally in browser · safe travels
+</footer>
+
+</div>
+
+<script>
+  const STORAGE = {
+    checks: 'phuket26_checks',
+    recos: 'phuket26_recos'
+  };
+
+  // ============ CHECKBOXES ============
+  function loadChecks(){
+    const saved = JSON.parse(localStorage.getItem(STORAGE.checks) || '{}');
+    document.querySelectorAll('input[type=checkbox][data-id]').forEach(cb=>{
+      const id = cb.dataset.id;
+      if(saved[id]){
+        cb.checked = true;
+        cb.closest('.activity').classList.add('done');
+      }
+      cb.addEventListener('change', ()=>{
+        saved[id] = cb.checked;
+        localStorage.setItem(STORAGE.checks, JSON.stringify(saved));
+        cb.closest('.activity').classList.toggle('done', cb.checked);
+        updateProgress();
+      });
+    });
+    updateProgress();
+  }
+
+  function updateProgress(){
+    const all = document.querySelectorAll('input[type=checkbox][data-id]');
+    const done = document.querySelectorAll('input[type=checkbox][data-id]:checked');
+    document.getElementById('totalCount').textContent = all.length;
+    document.getElementById('doneCount').textContent = done.length;
+    const pct = all.length ? (done.length/all.length)*100 : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  function resetAll(){
+    if(!confirm('Reset all checkboxes and recommendations?')) return;
+    localStorage.removeItem(STORAGE.checks);
+    localStorage.removeItem(STORAGE.recos);
+    location.reload();
+  }
+
+  // ============ RECOMMENDATIONS ============
+  function getRecos(){
+    return JSON.parse(localStorage.getItem(STORAGE.recos) || '[]');
+  }
+  function saveRecos(arr){
+    localStorage.setItem(STORAGE.recos, JSON.stringify(arr));
+  }
+
+  function addReco(){
+    const cat = document.getElementById('recoCat').value;
+    const name = document.getElementById('recoName').value.trim();
+    const note = document.getElementById('recoNote').value.trim();
+    if(!name) return;
+    const recos = getRecos();
+    recos.push({
+      id: Date.now(),
+      cat, name, note,
+      done: false
+    });
+    saveRecos(recos);
+    document.getElementById('recoName').value='';
+    document.getElementById('recoNote').value='';
+    renderRecos();
+  }
+
+  function toggleReco(id){
+    const recos = getRecos();
+    const r = recos.find(x=>x.id===id);
+    if(r){ r.done = !r.done; saveRecos(recos); renderRecos(); }
+  }
+
+  function deleteReco(id){
+    const recos = getRecos().filter(x=>x.id!==id);
+    saveRecos(recos);
+    renderRecos();
+  }
+
+  function renderRecos(){
+    const list = document.getElementById('recoList');
+    const recos = getRecos();
+    if(!recos.length){
+      list.innerHTML = '<div class="empty">No recommendations yet. Add your first one above.</div>';
+      return;
+    }
+    list.innerHTML = recos.map(r=>`
+      <div class="reco-item ${r.done?'done':''}">
+        <input type="checkbox" ${r.done?'checked':''} onchange="toggleReco(${r.id})" style="appearance:none;width:20px;height:20px;border:1.5px solid var(--muted);border-radius:50%;cursor:pointer;position:relative;${r.done?'background:var(--done);border-color:var(--done);':''}" />
+        <div>
+          <div class="reco-name">${escapeHtml(r.name)}</div>
+          ${r.note?`<div class="reco-note">${escapeHtml(r.note)}</div>`:''}
+        </div>
+        <span class="reco-cat">${r.cat}</span>
+        <button class="del-btn" onclick="deleteReco(${r.id})" title="Delete">✕</button>
+      </div>
+    `).join('');
+
+    // re-bind checkbox styles
+    document.querySelectorAll('.reco-item input[type=checkbox]').forEach(cb=>{
+      if(cb.checked){
+        cb.style.background = 'var(--done)';
+        cb.style.borderColor = 'var(--done)';
+      }
+    });
+  }
+
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  // Enter key submits recommendation
+  ['recoName','recoNote'].forEach(id=>{
+    document.getElementById(id).addEventListener('keydown', e=>{
+      if(e.key==='Enter') addReco();
+    });
+  });
+
+  // Init
+  loadChecks();
+  renderRecos();
+</script>
+
+</body>
+</html>
